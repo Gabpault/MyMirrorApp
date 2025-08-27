@@ -1,0 +1,29 @@
+﻿@page "/counter"
+@rendermode InteractiveServer
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+<p role="status">Current selected Person: @name</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+<button class="btn btn-info" @onclick="DisplayNames">Next Selected Person</button>
+
+@code {
+    public int currentCount { get; set; } = 0;
+    private string[] names = new[] { "Gabpault", "GabKenp", "AdeGab" };
+    private string name = "";
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+    private void DisplayNames()
+    {
+        Random random = new Random();
+         name = names[random.Next(names.Length)];
+
+    }
+}

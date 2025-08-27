@@ -1,0 +1,55 @@
+﻿@page "/Todo"
+@rendermode InteractiveServer
+<PageTitle>Todo List</PageTitle>
+
+<h3>Todo</h3>
+
+<h5>Adding a new item to the list of items to do</h5>
+
+<input @bind="newItem"/>
+<button @onclick="AddItem">Add New Item</button>
+
+<p role="status">the following @todos.Count(todo=>true) are the list of activities by category </p>
+@* <p>Activities completed: (@(todos?.Count(todo => !todo.Isdone) ?? 0))</p> *@
+
+
+@code{
+    List<TodoItems> todos = new();
+    string newItem = "";
+
+    public void AddItem()
+    {
+        if (!string.IsNullOrWhiteSpace(newItem))
+        {
+            todos.Add(new TodoItems { Title = newItem });
+            newItem = string.Empty;
+        }
+    }
+}
+<ul>
+    @foreach(var todo in todos)
+    {
+        <li>
+            <input type="checkbox" @bind ="@todo.Isdone"/>
+            <input @bind="@todo.Title" />
+            <input type="date" @bind ="@todo.AllocatedDateTime" />
+            <textarea @bind ="@todo.Description"></textarea>
+
+        </li>
+    }
+
+</ul>
+
+@* <p>@activities</p>
+
+@code {
+    string[] activities = ["Check email, revise previous knowledge, respond to calls, continue learning, brunch, backup sage data"];
+
+    private void listOfActivities()
+    {
+        foreach(activities as duty)
+        {
+            
+        }
+    }
+} *@
